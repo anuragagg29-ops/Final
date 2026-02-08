@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffc0cb;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* FLOATING EFFECT */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* FALLING HEARTS */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 22px;
+  animation: fall linear infinite;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* SIDE PHOTOS */
+.photo {
+  position: absolute;
+  border-radius: 22px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  object-fit: cover;
+  animation: float 6s ease-in-out infinite;
+}
+
+#p1 { top: 30px; left: 30px; width: 160px; }
+#p2 { top: 30px; right: 30px; width: 170px; }
+#p3 { bottom: 30px; left: 30px; width: 190px; }
+#p4 { bottom: 30px; right: 30px; width: 170px; }
+#p7 { top: 160px; left: 230px; width: 150px; }
+#p8 { top: 160px; right: 230px; width: 160px; }
+
+/* CENTER WRAPPER */
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+/* TWO PHOTOS ABOVE TEXT */
+.photo-row {
+  display: flex;
+  gap: 20px;
+}
+
+.center-photo {
+  width: 140px;
+  height: 180px;
+  border-radius: 22px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  animation: float 5s ease-in-out infinite;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.95);
+  padding: 32px;
+  border-radius: 28px;
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: #ff4d88;
+  color: white;
+}
+
+#no {
+  background: gray;
+  color: white;
+  position: relative;
+}
+
+/* FINAL SCREEN */
+#final {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: url("hellokitty.jpg") center/cover no-repeat;
+  z-index: 10;
+}
+
+.final-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.95);
+  padding: 30px;
+  border-radius: 28px;
+  max-width: 420px;
+  text-align: center;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="song" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SIDE PHOTOS -->
+<img src="img1.jpeg" class="photo" id="p1">
+<img src="img2.jpeg" class="photo" id="p2">
+<img src="img3.jpeg" class="photo" id="p3">
+<img src="img4.jpeg" class="photo" id="p4">
+<img src="img7.jpeg" class="photo" id="p7">
+<img src="img8.jpeg" class="photo" id="p8">
+
+<!-- CENTER CONTENT -->
+<div class="wrapper" id="main">
+
+  <div class="photo-row">
+    <img src="img5.jpeg" class="center-photo">
+    <img src="img6.jpeg" class="center-photo">
+  </div>
+
+  <div class="card">
+    <h2>Will you be my Valentine? ❤️</h2>
+    <button id="yes">YES ❤️</button>
+    <button id="no">NO 😢</button>
+  </div>
+
+</div>
+
+<!-- FINAL MESSAGE (YOUR ORIGINAL TEXT) -->
+<div id="final">
+  <div class="final-box">
+    <h2>Congratulations 🎉</h2>
+    <p>
+      <b>(To me)</b><br><br>
+      I am your Valentine ❤️<br><br>
+      ⏰ <b>DATE & Time:</b>Whenever you are ready🥰, Just not 14th Feb, you know bheed!😭 <br><br>
+      👗 <b>Dress code:</b>Your Smile <br><br>
+      ⚠️ <b>WARNING:</b> Looking too cute or sexy might get you extra hugs and kisses🥰
+    </p>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const song = document.getElementById("song");
+
+/* NO BUTTON RUNS */
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 140 - 70 + "px";
+  noBtn.style.top = Math.random() * 140 - 70 + "px";
+});
+
+/* YES CLICK */
+yesBtn.addEventListener("click", () => {
+  document.getElementById("main").style.display = "none";
+  document.getElementById("final").style.display = "block";
+  song.play().catch(()=>{});
+});
+
+/* FALLING HEARTS */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+/* MOBILE AUDIO ENABLE */
+document.body.addEventListener("click", () => {
+  song.play().catch(()=>{});
+});
+</script>
+
+</body>
+</html>
